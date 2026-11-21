@@ -163,6 +163,67 @@ def test_white_balance_is_independent_per_recipe(tmp_path: Path) -> None:
         assert CUSTOM_WB_WARNING == reference["warning"]
 
 
+LIBRARY = Path(__file__).resolve().parents[1] / "recipes" / "library"
+
+UNSUPPORTED_SIMULATIONS = {
+    "classic_negative",
+    "eterna",
+    "eterna_bleach_bypass",
+    "nostalgic_neg",
+    "reala_ace",
+}
+
+
+def test_xtrans_iii_library_files_validate() -> None:
+    """Imported Fuji X Weekly files pass the validator without invented fields."""
+
+    paths = sorted(LIBRARY.glob("*.json"))
+    assert len(paths) == 37
+    documents = []
+    for path in paths:
+        document = json.loads(path.read_text(encoding="utf-8"))
+        report = validate(document)
+        assert report.errors == [], path.name
+        assert document["film_simulation"] not in UNSUPPORTED_SIMULATIONS
+        assert document["compatibility"]["unsupported_features"] == report.unsupported_features
+        jpeg = document["jpeg"]
+        for absent in ("grain_size", "clarity", "color_chrome_fx_blue", "color_space"):
+            assert absent not in jpeg
+        if "color_chrome" in jpeg:
+            assert jpeg["color_chrome"] == "off"
+            assert "color_chrome" in report.unsupported_features
+        white_balance = document["white_balance"]
+        if white_balance["mode"] == "kelvin":
+            assert isinstance(white_balance["kelvin"], int)
+        else:
+            assert white_balance["kelvin"] is None
+        assert any("Kelvin was not stated" in item for item in document["compatibility"]["warnings"]) or (
+            white_balance["mode"] == "kelvin"
+        )
+        documents.append(document)
+
+    by_id = {document["id"]: document for document in documents}
+    assert by_id["velvia"]["white_balance"]["red_shift"] == 1
+    assert by_id["classic-chrome"]["white_balance"]["blue_shift"] == -1
+    assert by_id["velvia"]["white_balance"] is not by_id["classic-chrome"]["white_balance"]
+    assert by_id["eterna-facsimile"]["film_simulation"] == "pro_neg_std"
+    assert by_id["eterna-x-trans-iii"]["film_simulation"] == "pro_neg_std"
+    assert by_id["classic-negative-facsimile"]["film_simulation"] == "pro_neg_std"
+    portra = by_id["kodak-portra-400"]["white_balance"]
+    assert portra["mode"] == "custom"
+    assert portra["red_shift"] == 2
+    assert portra["blue_shift"] == -5
+    assert portra["custom_reference"]["status"] == "not_stored"
+    assert by_id["dramatic-classic-chrome"]["white_balance"]["red_shift"] == 1
+    assert by_id["dramatic-classic-chrome"]["white_balance"]["blue_shift"] == -1
+    assert by_id["fujicolor-pro-160ns-box-speed"]["jpeg"]["highlight_tone"] == 0
+    assert by_id["fujicolor-pro-160ns-pushed-4"]["jpeg"]["highlight_tone"] == 3
+    assert by_id["fujicolor-pro-160ns-box-speed"]["white_balance"]["red_shift"] == 0
+    assert by_id["vintage-kodacolor"]["white_balance"]["kelvin"] == 9100
+    assert "color_chrome" not in by_id["everyday-astia"]["jpeg"]
+    assert by_id["vintage-kodacolor"]["jpeg"]["color_chrome"] == "off"
+
+
 def test_unknown_white_balance_mode_is_not_remapped(tmp_path: Path) -> None:
     library = Library.create(tmp_path / "card")
     document = make_recipe(id="future", white_balance={"mode": "auto_white_priority"})

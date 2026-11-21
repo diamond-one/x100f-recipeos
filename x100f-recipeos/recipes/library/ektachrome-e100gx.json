@@ -1,0 +1,40 @@
+{
+  "author": "Ritchie Roesch",
+  "compatibility": {
+    "unsupported_features": [
+      "color_chrome"
+    ],
+    "warnings": [
+      "Kelvin was not stated on the source page and was left null.",
+      "Color Chrome Effect was stated as Off or N/A. Off is stored. X100F has no Color Chrome control, so the value was not applied.",
+      "For newer X-Trans IV cameras the page says Color Chrome FX Blue Off, Clarity 0, and Grain size Small. Those were not copied."
+    ]
+  },
+  "created_at": "2022-07-26T00:00:00+00:00",
+  "description": "Listed on the Fuji X Weekly X-Trans III index (https://fujixweekly.com/fujifilm-x-trans-iii-recipes/). The settings block uses Classic Chrome. The page also states ISO Auto up to ISO 6400. Exposure compensation on the page is +1/3 to +1.",
+  "favorite_slot": null,
+  "feature_flags": {},
+  "film_simulation": "classic_chrome",
+  "id": "ektachrome-e100gx",
+  "jpeg": {
+    "color": 4,
+    "color_chrome": "off",
+    "dynamic_range": "200",
+    "grain_effect": "weak",
+    "highlight_tone": -2,
+    "noise_reduction": -4,
+    "shadow_tone": 2,
+    "sharpness": -2
+  },
+  "name": "Ektachrome E100GX",
+  "schema_version": "1.0.0",
+  "source_camera_generation": "x100f",
+  "source_url": "https://fujixweekly.com/2022/07/26/fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-ektachrome-e100gx/",
+  "updated_at": "2022-07-26T00:00:00+00:00",
+  "white_balance": {
+    "blue_shift": -6,
+    "kelvin": null,
+    "mode": "fluorescent_2",
+    "red_shift": -1
+  }
+}

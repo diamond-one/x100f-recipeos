@@ -1,0 +1,35 @@
+{
+  "author": "Ritchie Roesch",
+  "compatibility": {
+    "unsupported_features": [],
+    "warnings": [
+      "The page says the X-T3 and X-T30 should set Color Chrome Effect to Off. That value is not in the X-Trans III settings block and was not copied."
+    ]
+  },
+  "created_at": "2020-06-25T00:00:00+00:00",
+  "description": "Listed on the Fuji X Weekly X-Trans III index (https://fujixweekly.com/fujifilm-x-trans-iii-recipes/). The settings block uses PRO Neg. Std. The page also states ISO Auto up to ISO 6400. Exposure compensation on the page is +2/3 to +1 (typically).",
+  "favorite_slot": null,
+  "feature_flags": {},
+  "film_simulation": "pro_neg_std",
+  "id": "cine-teal",
+  "jpeg": {
+    "color": -3,
+    "dynamic_range": "400",
+    "grain_effect": "weak",
+    "highlight_tone": -1,
+    "noise_reduction": -3,
+    "shadow_tone": 3,
+    "sharpness": -1
+  },
+  "name": "Cine Teal",
+  "schema_version": "1.0.0",
+  "source_camera_generation": "x100f",
+  "source_url": "https://fujixweekly.com/2020/06/25/fujifilm-x-t20-x-trans-iii-film-simulation-recipe-cine-teal/",
+  "updated_at": "2020-06-25T00:00:00+00:00",
+  "white_balance": {
+    "blue_shift": -8,
+    "kelvin": 4500,
+    "mode": "kelvin",
+    "red_shift": 2
+  }
+}

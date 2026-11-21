@@ -1,0 +1,36 @@
+{
+  "author": "Ritchie Roesch",
+  "compatibility": {
+    "unsupported_features": [],
+    "warnings": [
+      "Kelvin was not stated on the source page and was left null.",
+      "The author tried DR100, DR200, and DR-Auto and settled on DR200. DR100 and DR-Auto were not stored."
+    ]
+  },
+  "created_at": "2018-10-15T00:00:00+00:00",
+  "description": "Listed on the Fuji X Weekly X-Trans III index (https://fujixweekly.com/fujifilm-x-trans-iii-recipes/). The settings block uses Provia. The page also states ISO Auto up to ISO 6400. Exposure compensation on the page is +2/3 (typically).",
+  "favorite_slot": null,
+  "feature_flags": {},
+  "film_simulation": "provia_standard",
+  "id": "cross-process",
+  "jpeg": {
+    "color": 4,
+    "dynamic_range": "200",
+    "grain_effect": "strong",
+    "highlight_tone": 2,
+    "noise_reduction": -3,
+    "shadow_tone": 3,
+    "sharpness": 0
+  },
+  "name": "Cross Process",
+  "schema_version": "1.0.0",
+  "source_camera_generation": "x100f",
+  "source_url": "https://fujixweekly.com/2018/10/15/my-fujifilm-x100f-cross-process-film-simulation-recipe/",
+  "updated_at": "2018-10-15T00:00:00+00:00",
+  "white_balance": {
+    "blue_shift": -8,
+    "kelvin": null,
+    "mode": "auto",
+    "red_shift": -3
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "author": "Ritchie Roesch",
+  "compatibility": {
+    "unsupported_features": [],
+    "warnings": [
+      "Kelvin was not stated on the source page and was left null.",
+      "Color Chrome Effect was stated as N/A on X-Trans III and Off on the X-T3 and X-T30. The X-T3 value was not copied.",
+      "Color Chrome FX Blue Off, Clarity 0, and Grain size Small are stated for newer X-Trans IV and X-Trans V cameras and were not copied."
+    ]
+  },
+  "created_at": "2022-09-21T00:00:00+00:00",
+  "description": "Listed on the Fuji X Weekly X-Trans III index (https://fujixweekly.com/fujifilm-x-trans-iii-recipes/). The settings block uses Astia. The page also states ISO Auto up to ISO 6400. Exposure compensation on the page is 0 to +2/3 (typically).",
+  "favorite_slot": null,
+  "feature_flags": {},
+  "film_simulation": "astia_soft",
+  "id": "everyday-astia",
+  "jpeg": {
+    "color": -1,
+    "dynamic_range": "400",
+    "grain_effect": "weak",
+    "highlight_tone": 1,
+    "noise_reduction": -4,
+    "shadow_tone": 1,
+    "sharpness": -1
+  },
+  "name": "Everyday Astia",
+  "schema_version": "1.0.0",
+  "source_camera_generation": "x100f",
+  "source_url": "https://fujixweekly.com/2022/09/21/fujifilm-x-h1-x-trans-iii-x-t3-x-t30-film-simulation-recipe-everyday-astia/",
+  "updated_at": "2022-09-21T00:00:00+00:00",
+  "white_balance": {
+    "blue_shift": -2,
+    "kelvin": null,
+    "mode": "auto",
+    "red_shift": -1
+  }
+}

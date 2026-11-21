@@ -1,0 +1,37 @@
+{
+  "author": "Ritchie Roesch",
+  "compatibility": {
+    "unsupported_features": [],
+    "warnings": [
+      "Kelvin was not stated on the source page and was left null.",
+      "Dynamic range is DR-Auto, as printed. The page says the camera usually selected DR100 and that DR100 was not required. DR100 was not substituted.",
+      "Grain is Off. The page says weak grain can be considered at ISO 800 or below. Weak was not stored."
+    ]
+  },
+  "created_at": "2018-06-16T00:00:00+00:00",
+  "description": "Listed on the Fuji X Weekly X-Trans III index (https://fujixweekly.com/fujifilm-x-trans-iii-recipes/). The settings block uses Astia. The page also states ISO Auto up to ISO 6400. Exposure compensation on the page is 0 to +1/3 (typically).",
+  "favorite_slot": null,
+  "feature_flags": {},
+  "film_simulation": "astia_soft",
+  "id": "kodak-ektar-100",
+  "jpeg": {
+    "color": 4,
+    "dynamic_range": "auto",
+    "grain_effect": "off",
+    "highlight_tone": 1,
+    "noise_reduction": -3,
+    "shadow_tone": 3,
+    "sharpness": 1
+  },
+  "name": "Kodak Ektar 100",
+  "schema_version": "1.0.0",
+  "source_camera_generation": "x100f",
+  "source_url": "https://fujixweekly.com/2018/06/16/my-fujifilm-x100f-kodak-ektar-100-film-simulation-recipe/",
+  "updated_at": "2018-06-16T00:00:00+00:00",
+  "white_balance": {
+    "blue_shift": -2,
+    "kelvin": null,
+    "mode": "auto",
+    "red_shift": 3
+  }
+}

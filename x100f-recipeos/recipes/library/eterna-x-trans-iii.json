@@ -1,0 +1,37 @@
+{
+  "author": "Ritchie Roesch",
+  "compatibility": {
+    "unsupported_features": [],
+    "warnings": [
+      "Kelvin was not stated on the source page and was left null.",
+      "Exposure compensation was not stated and was not stored.",
+      "The page says Shadow +1.5 is unavailable, so the author chose Shadow +2 rather than +1, Color +3 rather than +2, and +5 Red rather than +6 Red. The alternatives were not stored."
+    ]
+  },
+  "created_at": "2019-04-13T00:00:00+00:00",
+  "description": "Listed on the Fuji X Weekly X-Trans III index (https://fujixweekly.com/fujifilm-x-trans-iii-recipes/). The settings block uses PRO Neg. Std. The index lists this as Eterna. The article is a look-alike for cameras without Eterna, and the settings block uses PRO Neg. Std. Eterna was not stored and was not replaced with a different simulation. The page also states ISO Auto up to ISO 6400.",
+  "favorite_slot": null,
+  "feature_flags": {},
+  "film_simulation": "pro_neg_std",
+  "id": "eterna-x-trans-iii",
+  "jpeg": {
+    "color": 3,
+    "dynamic_range": "200",
+    "grain_effect": "strong",
+    "highlight_tone": 2,
+    "noise_reduction": -4,
+    "shadow_tone": 2,
+    "sharpness": 2
+  },
+  "name": "Eterna for X-Trans III",
+  "schema_version": "1.0.0",
+  "source_camera_generation": "x100f",
+  "source_url": "https://fujixweekly.com/2019/04/13/my-x-t30-eterna-recipe-for-x-trans-iii/",
+  "updated_at": "2019-04-13T00:00:00+00:00",
+  "white_balance": {
+    "blue_shift": -6,
+    "kelvin": null,
+    "mode": "auto",
+    "red_shift": 5
+  }
+}
