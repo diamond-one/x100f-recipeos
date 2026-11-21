@@ -178,7 +178,7 @@ def test_xtrans_iii_library_files_validate() -> None:
     """Imported Fuji X Weekly files pass the validator without invented fields."""
 
     paths = sorted(LIBRARY.glob("*.json"))
-    assert len(paths) == 37
+    assert len(paths) == 60
     documents = []
     for path in paths:
         document = json.loads(path.read_text(encoding="utf-8"))
@@ -192,14 +192,22 @@ def test_xtrans_iii_library_files_validate() -> None:
         if "color_chrome" in jpeg:
             assert jpeg["color_chrome"] == "off"
             assert "color_chrome" in report.unsupported_features
-        white_balance = document["white_balance"]
-        if white_balance["mode"] == "kelvin":
-            assert isinstance(white_balance["kelvin"], int)
+        warnings = " ".join(document["compatibility"]["warnings"])
+        if "color" not in jpeg:
+            assert "does not state color" in warnings
+        white_balance = document.get("white_balance")
+        if white_balance is None:
+            assert "does not state white balance" in warnings
         else:
-            assert white_balance["kelvin"] is None
-        assert any("Kelvin was not stated" in item for item in document["compatibility"]["warnings"]) or (
-            white_balance["mode"] == "kelvin"
-        )
+            if "red_shift" not in white_balance:
+                assert "does not state the red shift" in warnings
+            if "blue_shift" not in white_balance:
+                assert "does not state the blue shift" in warnings
+            if white_balance["mode"] == "kelvin":
+                assert isinstance(white_balance["kelvin"], int)
+            else:
+                assert white_balance["kelvin"] is None
+                assert "Kelvin was not stated" in warnings
         documents.append(document)
 
     by_id = {document["id"]: document for document in documents}
@@ -222,6 +230,28 @@ def test_xtrans_iii_library_files_validate() -> None:
     assert by_id["vintage-kodacolor"]["white_balance"]["kelvin"] == 9100
     assert "color_chrome" not in by_id["everyday-astia"]["jpeg"]
     assert by_id["vintage-kodacolor"]["jpeg"]["color_chrome"] == "off"
+    assert by_id["astia"]["jpeg"]["color"] == 1
+    assert "red_shift" not in by_id["astia"]["white_balance"]
+    assert "blue_shift" not in by_id["astia"]["white_balance"]
+    assert by_id["cinestill-800t"]["jpeg"]["highlight_tone"] == 3
+    assert by_id["cinestill-800t"]["white_balance"]["kelvin"] == 3200
+    assert "red_shift" not in by_id["cinestill-800t"]["white_balance"]
+    assert "+2 when a bright light" in " ".join(by_id["cinestill-800t"]["compatibility"]["warnings"])
+    assert "color" not in by_id["acros"]["jpeg"]
+    assert "white_balance" not in by_id["acros"]
+    assert by_id["acros"]["film_simulation"] == "acros"
+    assert by_id["acros-r"]["film_simulation"] == "acros_r"
+    assert by_id["acros-g"]["film_simulation"] == "acros_g"
+    assert by_id["acros"]["jpeg"]["highlight_tone"] == by_id["acros-r"]["jpeg"]["highlight_tone"]
+    assert "no other difference" in " ".join(by_id["acros-g"]["compatibility"]["warnings"])
+    assert by_id["agfa-scala-ye"]["film_simulation"] == "acros_ye"
+    assert by_id["ilford-xp2-super-400"]["white_balance"]["red_shift"] == 7
+    assert by_id["ilford-xp2-super-400"]["white_balance"]["blue_shift"] == 7
+    assert "color" not in by_id["ilford-xp2-super-400"]["jpeg"]
+    assert by_id["analog-monochrome"]["white_balance"]["mode"] == "incandescent"
+    assert by_id["analog-monochrome"]["white_balance"]["red_shift"] == -8
+    assert by_id["kodak-tri-x-push-process"]["author"] == "Luis Costa"
+    assert by_id["kodak-tri-x-push-process-ye"]["film_simulation"] == "acros_ye"
 
 
 def test_unknown_white_balance_mode_is_not_remapped(tmp_path: Path) -> None:

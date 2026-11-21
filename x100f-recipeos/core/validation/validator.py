@@ -46,7 +46,6 @@ REQUIRED = (
     "author",
     "film_simulation",
     "jpeg",
-    "white_balance",
     "feature_flags",
     "source_camera_generation",
     "compatibility",
@@ -54,13 +53,12 @@ REQUIRED = (
     "updated_at",
 )
 
-KNOWN_TOP = frozenset(REQUIRED + ("source_url", "favorite_slot"))
+KNOWN_TOP = frozenset(REQUIRED + ("source_url", "favorite_slot", "white_balance"))
 
 JPEG_REQUIRED = (
     "dynamic_range",
     "highlight_tone",
     "shadow_tone",
-    "color",
     "sharpness",
     "noise_reduction",
     "grain_effect",
@@ -218,6 +216,8 @@ def _check_jpeg(doc: Mapping[str, Any], report: ValidationReport) -> None:
     for key in JPEG_REQUIRED:
         if key not in jpeg:
             report.errors.append(f"missing jpeg.{key}")
+    if "color" not in jpeg:
+        report.warnings.append("jpeg.color is omitted")
     for key in jpeg:
         if key not in JPEG_FIELDS:
             dotted = f"jpeg.{key}"
@@ -252,14 +252,18 @@ def _check_jpeg(doc: Mapping[str, Any], report: ValidationReport) -> None:
 
 def _check_white_balance(doc: Mapping[str, Any], report: ValidationReport) -> None:
     if "white_balance" not in doc:
+        report.warnings.append("white_balance is omitted")
         return
     wb = doc["white_balance"]
     if not isinstance(wb, Mapping):
         report.errors.append("white_balance must be an object")
         return
-    for key in ("mode", "red_shift", "blue_shift", "kelvin"):
+    for key in ("mode", "kelvin"):
         if key not in wb:
             report.errors.append(f"missing white_balance.{key}")
+    for key in ("red_shift", "blue_shift"):
+        if key not in wb:
+            report.warnings.append(f"white_balance.{key} is omitted")
     for key in wb:
         if key not in {"mode", "red_shift", "blue_shift", "kelvin", "custom_reference"}:
             dotted = f"white_balance.{key}"

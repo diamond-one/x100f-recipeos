@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://x100f-recipeos.local/schema/recipe/v1",
   "title": "X100F RecipeOS recipe",
-  "description": "Versioned interchange recipe. Not a camera-internal structure. Unknown fields are preserved. Numeric limits match the published X100F owner's manual and are UNVERIFIED against firmware.",
+  "description": "Versioned interchange recipe. Not a camera-internal structure. Unknown fields are preserved. Numeric limits match the published X100F owner's manual and are UNVERIFIED against firmware. Color, red shift, blue shift, and white balance may be omitted when a source does not state them. The recipe then carries a compatibility warning. Missing numbers are not invented.",
   "type": "object",
   "additionalProperties": true,
   "required": [
@@ -13,7 +13,6 @@
     "author",
     "film_simulation",
     "jpeg",
-    "white_balance",
     "feature_flags",
     "source_camera_generation",
     "compatibility",
@@ -59,7 +58,6 @@
         "dynamic_range",
         "highlight_tone",
         "shadow_tone",
-        "color",
         "sharpness",
         "noise_reduction",
         "grain_effect"
@@ -105,7 +103,7 @@
       "type": "object",
       "additionalProperties": true,
       "description": "Per recipe. Recipes that share a mode do not share shifts or Kelvin.",
-      "required": ["mode", "red_shift", "blue_shift", "kelvin"],
+      "required": ["mode", "kelvin"],
       "properties": {
         "mode": {
           "type": "string",

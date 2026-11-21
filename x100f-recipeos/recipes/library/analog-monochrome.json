@@ -1,0 +1,35 @@
+{
+  "author": "Ritchie Roesch",
+  "compatibility": {
+    "unsupported_features": [],
+    "warnings": [
+      "Kelvin was not stated on the source page and was left null.",
+      "The page does not state color."
+    ]
+  },
+  "created_at": "2022-01-05T00:00:00+00:00",
+  "description": "Listed on the Fuji X Weekly X-Trans III index (https://fujixweekly.com/fujifilm-x-trans-iii-recipes/). The settings block uses Acros+G. The page also states ISO Auto up to ISO 12800. Exposure compensation on the page is +1/3 to +2/3 (typically).",
+  "favorite_slot": null,
+  "feature_flags": {},
+  "film_simulation": "acros_g",
+  "id": "analog-monochrome",
+  "jpeg": {
+    "dynamic_range": "400",
+    "grain_effect": "weak",
+    "highlight_tone": 1,
+    "noise_reduction": -4,
+    "shadow_tone": 3,
+    "sharpness": -1
+  },
+  "name": "Analog Monochrome",
+  "schema_version": "1.0.0",
+  "source_camera_generation": "x100f",
+  "source_url": "https://fujixweekly.com/2022/01/05/fujifilm-x-h1-x-trans-iii-x-t3-x-t30-film-simulation-recipe-analog-monochrome/",
+  "updated_at": "2022-01-05T00:00:00+00:00",
+  "white_balance": {
+    "blue_shift": -8,
+    "kelvin": null,
+    "mode": "incandescent",
+    "red_shift": -8
+  }
+}

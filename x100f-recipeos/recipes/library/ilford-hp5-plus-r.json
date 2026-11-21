@@ -1,0 +1,30 @@
+{
+  "author": "Ritchie Roesch",
+  "compatibility": {
+    "unsupported_features": [],
+    "warnings": [
+      "The page does not state color.",
+      "The page does not state white balance.",
+      "The page lists Acros, Acros+Y, Acros+R, and Acros+G on one line and gives no other difference. This file is the Ilford HP5 Plus Acros+R recipe."
+    ]
+  },
+  "created_at": "2018-12-01T00:00:00+00:00",
+  "description": "Listed on the Fuji X Weekly X-Trans III index (https://fujixweekly.com/fujifilm-x-trans-iii-recipes/). The settings block uses Acros+R. The page also states ISO Auto up to ISO 6400. Exposure compensation on the page is 0 (typically).",
+  "favorite_slot": null,
+  "feature_flags": {},
+  "film_simulation": "acros_r",
+  "id": "ilford-hp5-plus-r",
+  "jpeg": {
+    "dynamic_range": "200",
+    "grain_effect": "strong",
+    "highlight_tone": 4,
+    "noise_reduction": -3,
+    "shadow_tone": 2,
+    "sharpness": 0
+  },
+  "name": "Ilford HP5 Plus Acros+R",
+  "schema_version": "1.0.0",
+  "source_camera_generation": "x100f",
+  "source_url": "https://fujixweekly.com/2018/12/01/my-fujifilm-x100f-ilford-hp5-plus-film-simulation-recipe/",
+  "updated_at": "2018-12-01T00:00:00+00:00"
+}

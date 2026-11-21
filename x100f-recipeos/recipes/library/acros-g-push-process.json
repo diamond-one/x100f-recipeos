@@ -1,0 +1,30 @@
+{
+  "author": "Ritchie Roesch",
+  "compatibility": {
+    "unsupported_features": [],
+    "warnings": [
+      "The page does not state color.",
+      "The page does not state white balance.",
+      "The page lists Acros, Acros+R, and Acros+G on one line and gives no other difference. This file is the Acros+G Push Process recipe."
+    ]
+  },
+  "created_at": "2017-11-11T00:00:00+00:00",
+  "description": "Listed on the Fuji X Weekly X-Trans III index (https://fujixweekly.com/fujifilm-x-trans-iii-recipes/). The settings block uses Acros+G. The page also states ISO Auto up to 6400 (typically). Exposure compensation on the page is +1 (typically).",
+  "favorite_slot": null,
+  "feature_flags": {},
+  "film_simulation": "acros_g",
+  "id": "acros-g-push-process",
+  "jpeg": {
+    "dynamic_range": "200",
+    "grain_effect": "strong",
+    "highlight_tone": 4,
+    "noise_reduction": -3,
+    "shadow_tone": 3,
+    "sharpness": 1
+  },
+  "name": "Acros+G Push Process",
+  "schema_version": "1.0.0",
+  "source_camera_generation": "x100f",
+  "source_url": "https://fujixweekly.com/2017/11/11/my-fujifilm-x100f-acros-push-process-film-simulation-recipe/",
+  "updated_at": "2017-11-11T00:00:00+00:00"
+}

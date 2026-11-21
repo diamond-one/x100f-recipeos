@@ -505,8 +505,8 @@ class Menu:
 
     def _items_edit(self) -> list[tuple[str, str]]:
         working = self.session.working
-        jpeg = working["jpeg"]
-        white_balance = working["white_balance"]
+        jpeg = working.get("jpeg") or {}
+        white_balance = working.get("white_balance") or {}
         state = "unsaved" if self.session.dirty else "saved"
         self.frame["title"] = f"EDIT {state}"
         film = str(working.get("film_simulation"))
