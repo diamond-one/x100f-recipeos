@@ -1,4 +1,5 @@
-# freak-orchid
+# x100f-recipeos
+
 
 Offline X100F RecipeOS work lives in [`x100f-recipeos/`](x100f-recipeos/README.md).
 
