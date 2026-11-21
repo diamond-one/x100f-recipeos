@@ -51,6 +51,8 @@ python3 tools/recipe-cli/__main__.py validate recipes/examples/provia-daylight.j
 
 Each recipe stores its own mode, red shift, blue shift, and Kelvin. Sharing a mode does not share a shift. Measured custom white balance is marked `not_stored`. A status of `restored` is rejected.
 
+How to dial a favorite on the camera, and what to copy to the card, is in `docs/shooting-guide.md`. Copy only `FUJI-RECIPEOS/`. Never write `FPUPDATE.DAT`.
+
 ## Unverified
 
 Published X100F owner's-manual ranges are encoded as validation limits. They are not confirmed against a firmware image or a body. No memory addresses are claimed. FAT32 rename atomicity is not verified; interrupted writes are kept out of the library by using a partial file plus checksums.

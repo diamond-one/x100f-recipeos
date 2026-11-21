@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 from typing import Any, Callable
 
-from core.safety import CARD_ROOT_DIR, RecipeOSError, ReplacementRequired
+from core.safety import CARD_ROOT_DIR, RecipeOSError, ReplacementRequired, reject_firmware_destination
 from core.storage.library import Library, clamp_page_size
 from core.validation.validator import validate
 
@@ -111,6 +111,7 @@ def _cmd_validate(args: argparse.Namespace) -> int:
 
 
 def _cmd_list(args: argparse.Namespace) -> int:
+    _refuse_firmware_output(Path(args.sd))
     library = Library.open(args.sd, persist_index=False)
     size = clamp_page_size(args.page_size)
     if args.page_size != size:
@@ -128,7 +129,9 @@ def _cmd_list(args: argparse.Namespace) -> int:
 
 
 def _cmd_add(args: argparse.Namespace) -> int:
-    root = Path(args.sd) / CARD_ROOT_DIR
+    card = Path(args.sd)
+    _refuse_firmware_output(card)
+    root = card / CARD_ROOT_DIR
     items: list[tuple[str, Any]] = []
     rejected: list[tuple[str, str]] = []
     for recipe in args.recipe:
@@ -167,6 +170,7 @@ def _cmd_add(args: argparse.Namespace) -> int:
 
 
 def _cmd_pin(args: argparse.Namespace) -> int:
+    _refuse_firmware_output(Path(args.sd))
     library = Library.open(args.sd)
     favorites = library.favorites
     if args.dry_run:
@@ -194,6 +198,7 @@ def _cmd_pin(args: argparse.Namespace) -> int:
 
 
 def _cmd_unpin(args: argparse.Namespace) -> int:
+    _refuse_firmware_output(Path(args.sd))
     library = Library.open(args.sd)
     if args.dry_run:
         print("dry-run: yes")
@@ -209,6 +214,7 @@ def _cmd_unpin(args: argparse.Namespace) -> int:
 
 
 def _cmd_backup(args: argparse.Namespace) -> int:
+    _refuse_firmware_output(Path(args.sd))
     library = Library.open(args.sd)
     if args.dry_run:
         print("dry-run: yes")
@@ -224,6 +230,7 @@ def _cmd_backup(args: argparse.Namespace) -> int:
 
 
 def _cmd_build(args: argparse.Namespace) -> int:
+    _refuse_firmware_output(Path(args.output))
     build_sd_package = _load_builder()
     result = build_sd_package(
         Path(args.output),
@@ -294,6 +301,13 @@ def _load_builder() -> Callable[..., Any]:
             sys.path.insert(0, str(builder_dir))
         from builder import build_sd_package
     return build_sd_package
+
+
+def _refuse_firmware_output(path: Path) -> None:
+    """Stop before a card or package path can be created under a firmware name."""
+
+    reject_firmware_destination(path)
+    reject_firmware_destination(path / CARD_ROOT_DIR)
 
 
 def _sd(parser: argparse.ArgumentParser) -> None:

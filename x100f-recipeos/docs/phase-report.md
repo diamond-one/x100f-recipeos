@@ -11,17 +11,18 @@ Hardware is not safe. Do not install this on a camera.
 - Each recipe has its own white-balance mode, red shift, blue shift, and Kelvin. Custom white balance is stored as `not_stored`. A status of `restored` is rejected.
 - Load applies a copy. Later edits are temporary until Save Changes, Save As New, or Discard. Auto-update is off unless a valid settings file turns it on.
 - Button-only menu (up, down, left, right, ok, back, menu): quick access, library, pin, unpin, replace, save as new, edit, import, and export.
-- CLI `x100f-recipes`: `validate`, `list`, `add`, `pin`, `unpin`, `backup`, `build-sd-package`, and `--dry-run`. Adding a recipe does not write `boot/` or `FPUPDATE.DAT`.
+- CLI `x100f-recipes`: `validate`, `list`, `add`, `pin`, `unpin`, `backup`, `build-sd-package`, and `--dry-run`. Adding a recipe does not write `boot/` or `FPUPDATE.DAT`. A destination named `FPUPDATE.DAT` is refused before any file is created. Recipe input is parsed as JSON and stored as `<id>.json`; a binary input is rejected and not copied.
+- Hand-dial shooting guide at `docs/shooting-guide.md`. Copy only `FUJI-RECIPEOS/`. White balance stays on the recipe. The camera's 7 native banks are optional and separate from the 10 favorites.
 
 ## Verified
 
-- `python3 -m pytest` in `x100f-recipeos`: 28 passed.
+- `python3 -m pytest` in `x100f-recipeos`: 29 passed.
 - Installed console script `x100f-recipes validate` on the example recipes, and `build-sd-package --dry-run`.
 - Checks ran on this host filesystem. That does not verify FAT32, a camera, or firmware.
 
 ## Tests
 
-Covered acceptance cases: schema and ranges, unknown fields, unsupported simulation left unchanged, independent white balance (including two daylight recipes and two custom-1 recipes), 1,000 recipes with a paged read and a corrupt neighbor, bad index, power-loss before replace, read-only and full card, DCIM and boot left untouched, 10 favorites and replacement required, favorites across a new session and a copied card, malformed favorites, delete of a pinned recipe, auto-update default off, temporary edits, stock settings when the library cannot open, the button menu, and the CLI including dry-run.
+Covered acceptance cases: schema and ranges, unknown fields, unsupported simulation left unchanged, independent white balance (including two daylight recipes and two custom-1 recipes), 1,000 recipes with a paged read and a corrupt neighbor, bad index, power-loss before replace, read-only and full card, DCIM and boot left untouched, 10 favorites and replacement required, favorites across a new session and a copied card, malformed favorites, delete of a pinned recipe, auto-update default off, temporary edits, stock settings when the library cannot open, the button menu, the CLI including dry-run, and a firmware-named input or destination that must not produce `FPUPDATE.DAT` or a `.bin`/`.dat` image.
 
 ## Risks
 

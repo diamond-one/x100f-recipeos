@@ -146,6 +146,59 @@ def test_build_sd_package_writes_no_firmware(tmp_path: Path) -> None:
     assert "NOT SAFE" in notice
 
 
+def _firmware_shaped(root: Path) -> list[str]:
+    if not root.exists():
+        return []
+    found = []
+    for path in root.rglob("*"):
+        if not path.is_file():
+            continue
+        if path.name.upper() == "FPUPDATE.DAT" or path.suffix.lower() in {".bin", ".dat"}:
+            found.append(str(path))
+    return found
+
+
+def test_cli_and_package_builder_do_not_emit_firmware(tmp_path: Path) -> None:
+    """A firmware-named input is recipe text or a rejection, never an output image."""
+
+    card = tmp_path / "card"
+    output = tmp_path / "package"
+    recipe = tmp_path / "FPUPDATE.DAT"
+    write_recipe(recipe, make_recipe(id="kept", name="Kept From Misnamed File"))
+    binary = tmp_path / "camera.bin"
+    binary.write_bytes(b"\x00not-a-firmware-image")
+
+    code, out, err = run_cli(
+        ["build-sd-package", "--output", str(output), "--with-recipes", str(recipe), str(binary)]
+    )
+    assert code == 0
+    assert "FPUPDATE.DAT: not written" in out
+    assert "firmware update: no" in out
+    assert "REJECT" in out
+    stored = output / "FUJI-RECIPEOS" / "recipes" / "kept.json"
+    assert stored.is_file()
+    assert json.loads(stored.read_text(encoding="utf-8"))["name"] == "Kept From Misnamed File"
+    assert _firmware_shaped(output) == []
+    assert b"\x00not-a-firmware-image" not in stored.read_bytes()
+
+    blocked = tmp_path / "dest" / "FPUPDATE.DAT"
+    code, _out, err = run_cli(["build-sd-package", "--output", str(blocked), "--dry-run"])
+    assert code == 1
+    assert "FPUPDATE.DAT" in err
+    assert not blocked.exists()
+
+    code, out, err = run_cli(["add", str(binary), "--sd", str(card)])
+    assert code == 1
+    assert "REJECT" in out
+    assert _firmware_shaped(card) == []
+    assert not any(path.name.upper() == "FPUPDATE.DAT" for path in card.rglob("*"))
+
+    code, _out, err = run_cli(["add", str(recipe), "--sd", str(blocked), "--dry-run"])
+    assert code == 1
+    assert "FPUPDATE.DAT" in err
+    assert not blocked.exists()
+
+
 def test_repository_has_no_firmware_payload_and_hardware_is_not_safe() -> None:
     status = phase_status()
     assert status["hardware_testing_safe"] is False

@@ -2,6 +2,7 @@
 
 The package contains recipe data and a written refusal to ship firmware.
 It does not download Fujifilm firmware and it does not write FPUPDATE.DAT.
+Recipe files are parsed as JSON and saved as `<id>.json`. Source bytes are not copied.
 """
 
 from __future__ import annotations
@@ -28,6 +29,9 @@ def build_sd_package(
 ) -> BuildResult:
     output = Path(output)
     root = output / CARD_ROOT_DIR
+    # Refuse a firmware-shaped destination before any directory or file is created.
+    reject_firmware_destination(output)
+    reject_firmware_destination(root)
     lines = [
         f"dry-run: {'yes' if dry_run else 'no'}",
         f"card: {output}",
