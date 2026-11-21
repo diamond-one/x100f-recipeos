@@ -1,0 +1,36 @@
+{
+  "author": "recipeos",
+  "compatibility": {
+    "unsupported_features": [],
+    "warnings": []
+  },
+  "created_at": "2026-01-01T00:00:00+00:00",
+  "description": "Daylight Provia with its own shift. Kelvin is stored and not shared.",
+  "favorite_slot": null,
+  "feature_flags": {},
+  "film_simulation": "provia_standard",
+  "id": "provia-daylight",
+  "jpeg": {
+    "color": 1,
+    "dynamic_range": "100",
+    "grain_effect": "off",
+    "highlight_tone": 0,
+    "noise_reduction": -1,
+    "shadow_tone": 0,
+    "sharpness": 1
+  },
+  "name": "Provia Daylight",
+  "schema_version": "1.0.0",
+  "source_camera_generation": "x100f",
+  "source_url": "https://example.com/recipes/provia-daylight",
+  "updated_at": "2026-01-01T00:00:00+00:00",
+  "white_balance": {
+    "blue_shift": -2,
+    "custom_reference": {
+      "status": "not_applicable"
+    },
+    "kelvin": 5000,
+    "mode": "daylight",
+    "red_shift": 3
+  }
+}

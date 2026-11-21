@@ -1,0 +1,37 @@
+{
+  "author": "recipeos",
+  "compatibility": {
+    "unsupported_features": [],
+    "warnings": []
+  },
+  "created_at": "2026-01-01T00:00:00+00:00",
+  "description": "Custom slot name and shifts only. The measurement is not restored.",
+  "favorite_slot": null,
+  "feature_flags": {},
+  "film_simulation": "acros",
+  "id": "custom-wb-not-stored",
+  "jpeg": {
+    "color": 0,
+    "dynamic_range": "100",
+    "grain_effect": "strong",
+    "highlight_tone": 1,
+    "noise_reduction": 0,
+    "shadow_tone": 2,
+    "sharpness": 1
+  },
+  "name": "Acros Custom",
+  "schema_version": "1.0.0",
+  "source_camera_generation": "x100f",
+  "source_url": null,
+  "updated_at": "2026-01-01T00:00:00+00:00",
+  "white_balance": {
+    "blue_shift": -3,
+    "custom_reference": {
+      "measurement_note": "kept but not interpreted",
+      "status": "not_stored"
+    },
+    "kelvin": 4800,
+    "mode": "custom_1",
+    "red_shift": 2
+  }
+}

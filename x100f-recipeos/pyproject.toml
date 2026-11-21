@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "x100f-recipeos"
+version = "0.1.0"
+description = "Offline X100F recipe library, button-driven menu simulator, and desktop CLI. Does not flash firmware."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+x100f-recipes = "x100f_recipe_cli.cli:main"
+
+[tool.setuptools]
+include-package-data = true
+packages = [
+    "core",
+    "core.storage",
+    "core.favorites",
+    "core.settings",
+    "core.validation",
+    "camera",
+    "camera.ui",
+    "camera.x100f",
+    "camera.integration",
+    "recipes",
+    "recipes.library",
+    "imaging",
+    "imaging.simulations",
+    "emulator",
+    "x100f_recipe_cli",
+    "x100f_sd_package",
+]
+package-dir = { "x100f_recipe_cli" = "tools/recipe-cli", "x100f_sd_package" = "tools/sd-package-builder" }
+
+[tool.setuptools.package-data]
+recipes = ["schema/*.json", "examples/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tools/recipe-cli", "tools/sd-package-builder"]

@@ -1,0 +1,36 @@
+{
+  "author": "recipeos",
+  "compatibility": {
+    "unsupported_features": [],
+    "warnings": []
+  },
+  "created_at": "2026-01-01T00:00:00+00:00",
+  "description": "Kelvin white balance with its own shift.",
+  "favorite_slot": null,
+  "feature_flags": {},
+  "film_simulation": "astia_soft",
+  "id": "kelvin-portrait",
+  "jpeg": {
+    "color": 0,
+    "dynamic_range": "100",
+    "grain_effect": "off",
+    "highlight_tone": -1,
+    "noise_reduction": 0,
+    "shadow_tone": 1,
+    "sharpness": 0
+  },
+  "name": "Kelvin Portrait",
+  "schema_version": "1.0.0",
+  "source_camera_generation": "x100f",
+  "source_url": null,
+  "updated_at": "2026-01-01T00:00:00+00:00",
+  "white_balance": {
+    "blue_shift": 1,
+    "custom_reference": {
+      "status": "not_applicable"
+    },
+    "kelvin": 6300,
+    "mode": "kelvin",
+    "red_shift": 1
+  }
+}

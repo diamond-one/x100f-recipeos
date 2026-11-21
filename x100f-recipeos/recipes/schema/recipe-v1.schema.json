@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://x100f-recipeos.local/schema/recipe/v1",
+  "title": "X100F RecipeOS recipe",
+  "description": "Versioned interchange recipe. Not a camera-internal structure. Unknown fields are preserved. Numeric limits match the published X100F owner's manual and are UNVERIFIED against firmware.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "description",
+    "author",
+    "film_simulation",
+    "jpeg",
+    "white_balance",
+    "feature_flags",
+    "source_camera_generation",
+    "compatibility",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "author": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "source_url": {
+      "type": ["string", "null"],
+      "description": "Optional http(s) URL. The tool does not fetch it."
+    },
+    "film_simulation": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Native X100F tokens are supported. Any other token is stored and marked unsupported. It is not remapped."
+    },
+    "jpeg": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "dynamic_range",
+        "highlight_tone",
+        "shadow_tone",
+        "color",
+        "sharpness",
+        "noise_reduction",
+        "grain_effect"
+      ],
+      "properties": {
+        "dynamic_range": {
+          "enum": ["auto", "100", "200", "400"]
+        },
+        "highlight_tone": {
+          "type": "integer",
+          "minimum": -2,
+          "maximum": 4
+        },
+        "shadow_tone": {
+          "type": "integer",
+          "minimum": -2,
+          "maximum": 4
+        },
+        "color": {
+          "type": "integer",
+          "minimum": -4,
+          "maximum": 4
+        },
+        "sharpness": {
+          "type": "integer",
+          "minimum": -4,
+          "maximum": 4
+        },
+        "noise_reduction": {
+          "type": "integer",
+          "minimum": -4,
+          "maximum": 4
+        },
+        "grain_effect": {
+          "enum": ["off", "weak", "strong"]
+        },
+        "color_space": {
+          "enum": ["srgb", "adobe_rgb"]
+        }
+      }
+    },
+    "white_balance": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Per recipe. Recipes that share a mode do not share shifts or Kelvin.",
+      "required": ["mode", "red_shift", "blue_shift", "kelvin"],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "red_shift": {
+          "type": "integer",
+          "minimum": -9,
+          "maximum": 9
+        },
+        "blue_shift": {
+          "type": "integer",
+          "minimum": -9,
+          "maximum": 9
+        },
+        "kelvin": {
+          "type": ["integer", "null"],
+          "minimum": 2500,
+          "maximum": 10000
+        },
+        "custom_reference": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "status": {
+              "enum": ["not_applicable", "not_stored"]
+            },
+            "warning": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "feature_flags": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "source_camera_generation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["warnings", "unsupported_features"],
+      "properties": {
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unsupported_features": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "favorite_slot": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "maximum": 10,
+      "description": "Optional hint. config/favorites.json is authoritative."
+    },
+    "created_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "updated_at": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
