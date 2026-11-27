@@ -1,0 +1,32 @@
+{
+  "author": "Ritchie Roesch",
+  "compatibility": {
+    "unsupported_features": [],
+    "warnings": [
+      "The page does not state color.",
+      "The page does not state white balance.",
+      "The page lists Acros, Acros+R, and Acros+G on one line and gives no other difference. This file is the Acros+R recipe.",
+      "recipeos: jpeg.color is omitted",
+      "recipeos: white_balance is omitted"
+    ]
+  },
+  "created_at": "2017-08-27T00:00:00+00:00",
+  "description": "Listed on the Fuji X Weekly X-Trans III index (https://fujixweekly.com/fujifilm-x-trans-iii-recipes/). The settings block uses Acros+R. The page also states ISO Auto up to 12800. Exposure compensation on the page is +1 (typically).",
+  "favorite_slot": null,
+  "feature_flags": {},
+  "film_simulation": "acros_r",
+  "id": "acros-r",
+  "jpeg": {
+    "dynamic_range": "200",
+    "grain_effect": "off",
+    "highlight_tone": 2,
+    "noise_reduction": -2,
+    "shadow_tone": 2,
+    "sharpness": 2
+  },
+  "name": "Acros+R",
+  "schema_version": "1.0.0",
+  "source_camera_generation": "x100f",
+  "source_url": "https://fujixweekly.com/2017/08/27/my-fujifilm-x100f-acros-film-simulation-recipe/",
+  "updated_at": "2017-08-27T00:00:00+00:00"
+}

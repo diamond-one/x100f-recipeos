@@ -1,0 +1,37 @@
+{
+  "author": "Ritchie Roesch",
+  "compatibility": {
+    "unsupported_features": [],
+    "warnings": [
+      "The page does not state the red shift.",
+      "The page does not state the blue shift.",
+      "Highlight +3 is stored. The page says or +2 when a bright light is in the frame. That alternate was not stored as a second recipe.",
+      "recipeos: white_balance.red_shift is omitted",
+      "recipeos: white_balance.blue_shift is omitted"
+    ]
+  },
+  "created_at": "2018-04-25T00:00:00+00:00",
+  "description": "Listed on the Fuji X Weekly X-Trans III index (https://fujixweekly.com/fujifilm-x-trans-iii-recipes/). The settings block uses PRO Neg. Std. The page also states ISO Auto up to ISO 6400. Exposure compensation on the page is 0 to +1/3 (typically).",
+  "favorite_slot": null,
+  "feature_flags": {},
+  "film_simulation": "pro_neg_std",
+  "id": "cinestill-800t",
+  "jpeg": {
+    "color": -1,
+    "dynamic_range": "200",
+    "grain_effect": "strong",
+    "highlight_tone": 3,
+    "noise_reduction": -3,
+    "shadow_tone": 1,
+    "sharpness": 1
+  },
+  "name": "CineStill 800T",
+  "schema_version": "1.0.0",
+  "source_camera_generation": "x100f",
+  "source_url": "https://fujixweekly.com/2018/04/25/my-fujifilm-x100f-cinestill-800t-film-simulation-recipe/",
+  "updated_at": "2018-04-25T00:00:00+00:00",
+  "white_balance": {
+    "kelvin": 3200,
+    "mode": "kelvin"
+  }
+}
