@@ -1,0 +1,7 @@
+Copy FUJI-RECIPEOS onto the card.
+Insert it.
+Power on.
+Take one JPEG.
+Power off.
+If the camera does not start, remove the card and start on the internal memory or another card.
+Do not run a firmware update.

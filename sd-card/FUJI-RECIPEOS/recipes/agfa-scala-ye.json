@@ -1,0 +1,32 @@
+{
+  "author": "Ritchie Roesch",
+  "compatibility": {
+    "unsupported_features": [],
+    "warnings": [
+      "The page does not state color.",
+      "The page does not state white balance.",
+      "The page lists Acros, Acros+Y, Acros+R, and Acros+G on one line and gives no other difference. This file is the Agfa Scala Acros+Y recipe.",
+      "recipeos: jpeg.color is omitted",
+      "recipeos: white_balance is omitted"
+    ]
+  },
+  "created_at": "2018-08-12T00:00:00+00:00",
+  "description": "Listed on the Fuji X Weekly X-Trans III index (https://fujixweekly.com/fujifilm-x-trans-iii-recipes/). The settings block uses Acros+Y. The page also states ISO Auto up to ISO 6400. Exposure compensation on the page is -1/3 to +1/3 (typically).",
+  "favorite_slot": null,
+  "feature_flags": {},
+  "film_simulation": "acros_ye",
+  "id": "agfa-scala-ye",
+  "jpeg": {
+    "dynamic_range": "100",
+    "grain_effect": "weak",
+    "highlight_tone": 4,
+    "noise_reduction": -3,
+    "shadow_tone": 0,
+    "sharpness": 0
+  },
+  "name": "Agfa Scala Acros+Y",
+  "schema_version": "1.0.0",
+  "source_camera_generation": "x100f",
+  "source_url": "https://fujixweekly.com/2018/08/12/my-fujifilm-x100f-agfa-scala-film-simulation-recipe/",
+  "updated_at": "2018-08-12T00:00:00+00:00"
+}

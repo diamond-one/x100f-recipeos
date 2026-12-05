@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "slots": [
+    {
+      "recipe_id": null,
+      "slot": 1
+    },
+    {
+      "recipe_id": null,
+      "slot": 2
+    },
+    {
+      "recipe_id": null,
+      "slot": 3
+    },
+    {
+      "recipe_id": null,
+      "slot": 4
+    },
+    {
+      "recipe_id": null,
+      "slot": 5
+    },
+    {
+      "recipe_id": null,
+      "slot": 6
+    },
+    {
+      "recipe_id": null,
+      "slot": 7
+    },
+    {
+      "recipe_id": null,
+      "slot": 8
+    },
+    {
+      "recipe_id": null,
+      "slot": 9
+    },
+    {
+      "recipe_id": null,
+      "slot": 10
+    }
+  ]
+}
